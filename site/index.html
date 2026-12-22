@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StyleByRhea · Shop the Reels</title>
+  <meta name="description" content="Curated budget kurtis, farshi suits &amp; festive finds under ₹1,299 ✨">
+  <style>
+    :root {
+      --accent: #C93B6B;
+      --accent-dark: #9E2850;
+      --bg: #FAF7F5;
+      --card: #FFFFFF;
+      --ink: #21151B;
+      --muted: #6E5A63;
+      --line: rgba(33, 21, 27, 0.1);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 20px 16px 56px; }
+    .hero {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 26px 20px 22px;
+      box-shadow: 0 10px 30px -20px rgba(0, 0, 0, 0.2);
+    }
+    .avatar {
+      width: 74px; height: 74px;
+      border-radius: 999px;
+      margin: 0 auto 12px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent), #F3A6BE);
+      color: #fff; font-weight: 800; font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+    .avatar-img {
+      width: 84px; height: 84px;
+      border-radius: 999px;
+      object-fit: cover;
+      display: block;
+      margin: 0 auto 12px;
+      border: 3px solid rgba(201, 59, 107, 0.25);
+    }
+    .socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .soc-pill {
+      font-size: 12.5px; font-weight: 700; text-decoration: none;
+      color: var(--accent-dark); background: rgba(201, 59, 107, 0.1);
+      padding: 6px 12px; border-radius: 999px;
+    }
+    .soc-pill:hover { background: rgba(201, 59, 107, 0.18); }
+    .brand { font-size: 24px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    .handle { font-size: 14px; color: var(--accent); font-weight: 700; margin: 4px 0 8px; }
+    .tagline { margin: 0 auto 8px; max-width: 34em; font-weight: 600; font-size: 15px; }
+    .bio { margin: 0 auto; max-width: 38em; font-size: 13.5px; color: var(--muted); }
+    .notice {
+      margin-top: 14px;
+      background: #FFF3D6;
+      border: 1px solid #F2D28B;
+      color: #6B4A00;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      text-align: left;
+    }
+    .controls {
+      margin: 18px 0 14px;
+      display: grid;
+      gap: 10px;
+    }
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--card);
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 16px;
+    }
+    .search-box:focus-within { border-color: var(--accent); }
+    .search-box input {
+      border: 0; outline: none; width: 100%;
+      font-size: 15px; background: transparent; color: var(--ink);
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .haul {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .haul-head {
+      display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 8px;
+      margin-bottom: 14px;
+    }
+    .code-badge {
+      background: rgba(201, 59, 107, 0.12);
+      color: var(--accent-dark);
+      font-weight: 800; font-size: 12px;
+      padding: 5px 10px; border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+    .haul-title { margin: 4px 0 0; font-size: 17px; font-weight: 800; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      background: #fff;
+    }
+    .thumb {
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(135deg, #F7E8EE, #EFE5DF);
+      display: grid; place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-placeholder {
+      text-align: center; padding: 14px; color: var(--muted);
+      font-size: 13px; font-weight: 600;
+    }
+    .slot-chip {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(20, 14, 17, 0.78);
+      color: #fff; font-size: 11px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
+    }
+    .tag-chip {
+      position: absolute; top: 10px; right: 10px;
+      background: #fff; color: var(--accent-dark);
+      font-size: 11px; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .item-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .retailer { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .item-name { font-size: 14.5px; font-weight: 700; margin: 0; flex: 1; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; gap: 8px; }
+    .price { font-size: 16px; font-weight: 800; }
+    .shop-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--accent); color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 13px; padding: 9px 14px; border-radius: 999px;
+      white-space: nowrap;
+    }
+    .shop-btn:hover { background: var(--accent-dark); }
+    .shop-btn.disabled { background: #B8AEB3; pointer-events: none; }
+    .empty { text-align: center; padding: 36px 16px; color: var(--muted); font-weight: 600; }
+    footer {
+      margin-top: 26px; font-size: 12.5px; color: var(--muted);
+      text-align: center; padding: 16px 8px; border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <img class="avatar-img" src="images/avatar.jpg" alt="StyleByRhea profile">
+      <h1 class="brand">StyleByRhea</h1>
+      <div class="handle">@styleby_rhea · Jaipur, India</div>
+      <p class="tagline">Curated budget kurtis, farshi suits &amp; festive finds under ₹1,299 ✨</p>
+      <p class="bio">Virtual style curator sharing affordable Amazon, Myntra &amp; Ajio finds. Search your Reel Code below to grab exact outfit links!</p>
+      <div class="socials"><a class="soc-pill" href="https://www.instagram.com/styleby_rhea/" target="_blank" rel="noopener noreferrer">Instagram</a><a class="soc-pill" href="https://www.youtube.com/@RheaVermaOfficial" target="_blank" rel="noopener noreferrer">YouTube</a></div>
+      <div id="template-banner" class="notice" style="display:none;">
+        <strong>Setup Note:</strong> Template placeholder links are still active in <code>data/looks.json</code>. Replace <code>example.com</code> URLs with your real EarnKaro / Wishlink / Amazon affiliate links and rebuild before publishing.
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="search-box">
+        <span aria-hidden="true">🔎</span>
+        <input id="search" type="search" placeholder="Search Reel Code (e.g. R01) or outfit name..." aria-label="Search Reel code or outfit">
+      </div>
+      <div id="category-pills" class="pills"></div>
+    </section>
+
+    <section id="hauls-root"></section>
+
+    <footer>
+      <p>Affiliate Disclosure: Links below are affiliate links (EarnKaro / Wishlink / Amazon). Purchasing through them supports this page at zero extra cost to you. Virtual try-on visuals are AI-assisted previews — always check product sizing &amp; fabric details on the retailer page.</p>
+    </footer>
+  </main>
+
+  <script id="store-data" type="application/json">{"brand": {"brandName": "StyleByRhea", "personaName": "Rhea Verma", "handle": "@styleby_rhea", "city": "Jaipur, India", "tagline": "Curated budget kurtis, farshi suits & festive finds under ₹1,299 ✨", "bio": "Virtual style curator sharing affordable Amazon, Myntra & Ajio finds. Search your Reel Code below to grab exact outfit links!", "disclosure": "Affiliate Disclosure: Links below are affiliate links (EarnKaro / Wishlink / Amazon). Purchasing through them supports this page at zero extra cost to you. Virtual try-on visuals are AI-assisted previews — always check product sizing & fabric details on the retailer page.", "theme": {"accent": "#C93B6B", "accentDark": "#9E2850", "bg": "#FAF7F5", "card": "#FFFFFF", "ink": "#21151B", "muted": "#6E5A63"}, "socials": {"instagram": "https://www.instagram.com/styleby_rhea/", "youtube": "https://www.youtube.com/@RheaVermaOfficial", "facebook": "https://www.facebook.com/"}}, "hasTemplateLinks": false, "hauls": [{"code": "R01", "title": "4 Biba, W & Avaasa Kurtis Under ₹1,099", "category": "Kurtis", "publishedDate": "2026-12-20", "status": "live", "items": [{"slot": 1, "name": "BIBA Black & White Floral Straight Kurta", "retailer": "AJIO", "priceINR": 624, "tag": "All Sizes", "image": "images/R01_slot1.jpg", "affiliateUrl": "https://ajiio.in/P2diQ2g"}, {"slot": 2, "name": "W Gold Dori Embroidered Straight Kurta", "retailer": "AJIO", "priceINR": 1058, "tag": "Festive Pick", "image": "images/R01_slot2.jpg", "affiliateUrl": "https://ajiio.in/7DP5N6b"}, {"slot": 3, "name": "AVAASA Pink Chikankari Straight Kurta", "retailer": "AJIO", "priceINR": 305, "tag": "Under ₹399", "image": "images/R01_slot3.jpg", "affiliateUrl": "https://ajiio.in/G4zkGid"}, {"slot": 4, "name": "BIBA Red Printed V-Neck Straight Kurta", "retailer": "AJIO", "priceINR": 768, "tag": "4.4★ Rated", "image": "images/R01_slot4.jpg", "affiliateUrl": "https://ajiio.in/o0Hb7HD"}]}]}</script>
+  <script>
+    const DATA = JSON.parse(document.getElementById("store-data").textContent);
+    const root = document.getElementById("hauls-root");
+    const pillsEl = document.getElementById("category-pills");
+    const searchEl = document.getElementById("search");
+    if (DATA.hasTemplateLinks) {
+      document.getElementById("template-banner").style.display = "block";
+    }
+
+    const categories = ["All", ...new Set(DATA.hauls.map(h => h.category).filter(Boolean))];
+    let activeCategory = "All";
+    let query = new URLSearchParams(location.search).get("code") || "";
+    if (query) searchEl.value = query;
+
+    function renderPills() {
+      pillsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.className = "pill" + (cat === activeCategory ? " active" : "");
+        btn.type = "button";
+        btn.textContent = cat;
+        btn.onclick = () => { activeCategory = cat; renderPills(); renderHauls(); };
+        pillsEl.appendChild(btn);
+      });
+    }
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, s => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[s]));
+    }
+
+    function renderHauls() {
+      const q = query.trim().toLowerCase();
+      const filtered = DATA.hauls.filter(h => {
+        if (activeCategory !== "All" && h.category !== activeCategory) return false;
+        if (!q) return true;
+        if (h.code.toLowerCase().includes(q) || h.title.toLowerCase().includes(q)) return true;
+        return h.items.some(it => it.name.toLowerCase().includes(q) || it.retailer.toLowerCase().includes(q));
+      });
+
+      if (!filtered.length) {
+        root.innerHTML = '<div class="empty">No matching outfits found. Try clearing your filter or checking the Reel Code (e.g. R01).</div>';
+        return;
+      }
+
+      root.innerHTML = filtered.map(h => {
+        const cards = h.items.map(it => {
+          const isPlaceholder = !it.affiliateUrl || it.affiliateUrl.includes("example.com");
+          const media = it.image
+            ? `<img src="${esc(it.image)}" alt="${esc(it.name)}" loading="lazy">`
+            : `<div class="thumb-placeholder">Outfit #${esc(it.slot)}<br><small>Add image in assets/hauls/${esc(h.code)}/</small></div>`;
+          const priceStr = it.priceINR != null ? `₹${Number(it.priceINR).toLocaleString("en-IN")}` : "";
+          const tagHtml = it.tag ? `<span class="tag-chip">${esc(it.tag)}</span>` : "";
+          const btnClass = isPlaceholder ? "shop-btn disabled" : "shop-btn";
+          const btnText = isPlaceholder ? "Set Affiliate URL" : "Shop Now ↗";
+          return `
+            <article class="item">
+              <div class="thumb">
+                ${media}
+                <span class="slot-chip">${esc(h.code)} · #${esc(it.slot)}</span>
+                ${tagHtml}
+              </div>
+              <div class="item-body">
+                <div class="retailer">${esc(it.retailer)}</div>
+                <h3 class="item-name">${esc(it.name)}</h3>
+                <div class="price-row">
+                  <span class="price">${esc(priceStr)}</span>
+                  <a class="${btnClass}" href="${esc(it.affiliateUrl)}" target="_blank" rel="noopener noreferrer sponsored">${btnText}</a>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        return `
+          <article class="haul" id="haul-${esc(h.code)}">
+            <div class="haul-head">
+              <div>
+                <span class="code-badge">REEL CODE: ${esc(h.code)} · ${esc(h.category)}</span>
+                <h2 class="haul-title">${esc(h.title)}</h2>
+              </div>
+            </div>
+            <div class="grid">${cards}</div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    searchEl.addEventListener("input", e => {
+      query = e.target.value;
+      renderHauls();
+    });
+
+    renderPills();
+    renderHauls();
+  </script>
+</body>
+</html>

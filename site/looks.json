@@ -1,0 +1,72 @@
+{
+  "brand": {
+    "brandName": "StyleByRhea",
+    "personaName": "Rhea Verma",
+    "handle": "@styleby_rhea",
+    "city": "Jaipur, India",
+    "tagline": "Curated budget kurtis, farshi suits & festive finds under ₹1,299 ✨",
+    "bio": "Virtual style curator sharing affordable Amazon, Myntra & Ajio finds. Search your Reel Code below to grab exact outfit links!",
+    "disclosure": "Affiliate Disclosure: Links below are affiliate links (EarnKaro / Wishlink / Amazon). Purchasing through them supports this page at zero extra cost to you. Virtual try-on visuals are AI-assisted previews — always check product sizing & fabric details on the retailer page.",
+    "theme": {
+      "accent": "#C93B6B",
+      "accentDark": "#9E2850",
+      "bg": "#FAF7F5",
+      "card": "#FFFFFF",
+      "ink": "#21151B",
+      "muted": "#6E5A63"
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/styleby_rhea/",
+      "youtube": "https://www.youtube.com/@RheaVermaOfficial",
+      "facebook": "https://www.facebook.com/"
+    }
+  },
+  "hasTemplateLinks": false,
+  "hauls": [
+    {
+      "code": "R01",
+      "title": "4 Biba, W & Avaasa Kurtis Under ₹1,099",
+      "category": "Kurtis",
+      "publishedDate": "2026-12-20",
+      "status": "live",
+      "items": [
+        {
+          "slot": 1,
+          "name": "BIBA Black & White Floral Straight Kurta",
+          "retailer": "AJIO",
+          "priceINR": 624,
+          "tag": "All Sizes",
+          "image": "images/R01_slot1.jpg",
+          "affiliateUrl": "https://ajiio.in/P2diQ2g"
+        },
+        {
+          "slot": 2,
+          "name": "W Gold Dori Embroidered Straight Kurta",
+          "retailer": "AJIO",
+          "priceINR": 1058,
+          "tag": "Festive Pick",
+          "image": "images/R01_slot2.jpg",
+          "affiliateUrl": "https://ajiio.in/7DP5N6b"
+        },
+        {
+          "slot": 3,
+          "name": "AVAASA Pink Chikankari Straight Kurta",
+          "retailer": "AJIO",
+          "priceINR": 305,
+          "tag": "Under ₹399",
+          "image": "images/R01_slot3.jpg",
+          "affiliateUrl": "https://ajiio.in/G4zkGid"
+        },
+        {
+          "slot": 4,
+          "name": "BIBA Red Printed V-Neck Straight Kurta",
+          "retailer": "AJIO",
+          "priceINR": 768,
+          "tag": "4.4★ Rated",
+          "image": "images/R01_slot4.jpg",
+          "affiliateUrl": "https://ajiio.in/o0Hb7HD"
+        }
+      ]
+    }
+  ]
+}
